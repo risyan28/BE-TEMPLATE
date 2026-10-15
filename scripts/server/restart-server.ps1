@@ -1,7 +1,15 @@
 # restart-server.ps1
 # Restarts the server by stopping then starting it
 
-$PORT = 4001
+$envFile = Join-Path $PROJECT_ROOT ".env"
+if (Test-Path $envFile) {
+    Get-Content $envFile | ForEach-Object {
+        if ($_ -match "^PORTs*=s*(.*)$") {
+            $script:PORT = $Matches[1].Trim()
+        }
+    }
+}
+if (-not $script:PORT) { $script:PORT = 4010 }
 
 Write-Host "==========================================="
 Write-Host "RESTARTING SERVER" -ForegroundColor Cyan

@@ -5,34 +5,35 @@ node_modules/
 dist/
 build/
 
-# Puppeteer Chromium cache — diabaikan oleh git tapi HARUS ter-upload via FTP
-# (GitHub Actions mendownload ke sini lalu FTP-Deploy meng-uploadnya ke server)
-.puppeteer-cache/
-
-#Runtime
+# Runtime bundle (di-generate oleh build-backend-bundle.js, tidak perlu commit)
 backend-runtime/
+Deployment/
+backend-runtime.zip
 
-# Prisma
-prisma/dev.db
-prisma/migrations/*.sqlite
-prisma/seed.ts
+# Prisma — generated client (di-generate ulang via prisma generate)
+node_modules/.prisma/
+prisma/generated/
 
-# Environment variables
+# Environment variables — JANGAN commit file .env asli
 .env
 .env.local
 .env.development
 .env.production
+# Catch-all for any other .env variants
+.env.*
+# ✅ Tapi .env.example HARUS di-commit (berisi template variabel tanpa nilai sensitif)
+!.env.example
 
 # Logs
-logs
+logs/
 *.log
 
 # Runtime data
-pids
+pids/
 *.pid
 *.pid.lock
 
-# Coverage directory used by tools like istanbul
+# Test coverage
 coverage/
 
 # Temp files
@@ -46,15 +47,9 @@ Thumbs.db
 # Editor config
 .vscode/
 .idea/
-
-# Docker
-.dockerignore
-docker-compose.override.yml
-
-# Local env files
-.env*
+.omo/
 
 # Build artifacts
-*.zip
 *.tar.gz
 *.tgz
+*.7z

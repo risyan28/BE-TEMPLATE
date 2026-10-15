@@ -1,7 +1,15 @@
 # dev-server.ps1
 # Smart dev server starter - kills port if in use, then starts dev mode
 
-$PORT = 4001
+$envFile = Join-Path $PROJECT_ROOT ".env"
+if (Test-Path $envFile) {
+    Get-Content $envFile | ForEach-Object {
+        if ($_ -match "^PORTs*=s*(.*)$") {
+            $script:PORT = $Matches[1].Trim()
+        }
+    }
+}
+if (-not $script:PORT) { $script:PORT = 4010 }
 $MAX_RETRIES = 3
 $RETRY_DELAY = 2
 $PROJECT_ROOT = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path

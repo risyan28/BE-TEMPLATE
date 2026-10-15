@@ -1,12 +1,11 @@
 {
   "name": "be-template",
   "private": true,
-  "packageManager": "pnpm@10.32.1",
+  "packageManager": "pnpm@12.11.2",
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
   "scripts": {
-    "postinstall": "pnpm run generate",
     "dev": "powershell -ExecutionPolicy Bypass -File scripts\\server\\dev-server.ps1",
     "dev:direct": "concurrently \"tsc --watch\" \"nodemon\"",
     "typecheck": "tsc --noEmit",
@@ -22,6 +21,14 @@
     "db:pull": "prisma db pull",
     "db:push": "prisma db push",
     "studio": "prisma studio",
+    "bundle:be": "node build-runtime-bundle.js",
+    "bundle:be:auto": "node build-runtime-bundle.js",
+    "bundle:be:full": "node build-runtime-bundle.js --full",
+    "bundle:be:slim": "node build-runtime-bundle.js --slim",
+    "docs:generate": "node scripts\\docs\\generate-docs.js",
+    "docs:pdf": "powershell -ExecutionPolicy Bypass -File scripts\\docs\\generate-pdf.ps1",
+    "docs:docx": "powershell -ExecutionPolicy Bypass -File scripts\\docs\\generate-docx.ps1",
+    "docs:all": "npm run docs:generate && npm run docs:pdf",
     "check:conflicts": "node .\\scripts\\check-conflict-markers.mjs",
     "check:conflicts:all": "node .\\scripts\\check-conflict-markers.mjs --all",
     "hooks:install": "git config core.hooksPath .githooks",
@@ -40,7 +47,7 @@
     "@opentelemetry/resources": "^2.5.0",
     "@opentelemetry/sdk-node": "^0.211.0",
     "@opentelemetry/semantic-conventions": "^1.39.0",
-    "@prisma/client": "^6.19.2",
+    "@prisma/client": "7.4.2",
     "@sentry/node": "^10.38.0",
     "@sentry/profiling-node": "^10.38.0",
     "@types/mssql": "^9.1.8",
@@ -88,10 +95,21 @@
     "@types/web-push": "^3.6.4",
     "concurrently": "^9.2.1",
     "nodemon": "^3.1.11",
-    "prisma": "^6.19.2",
+    "prisma": "7.4.2",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.20.5",
     "typescript": "^5.9.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "@scarf/scarf",
+      "@sentry/node-cpu-profiler",
+      "esbuild",
+      "prisma",
+      "protobufjs"
+    ]
   }
 }

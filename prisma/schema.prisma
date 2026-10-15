@@ -1,33 +1,17 @@
 generator client {
   provider      = "prisma-client-js"
-  binaryTargets = ["native", "rhel-openssl-3.0.x", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+  binaryTargets = ["native", "linux-musl"]
 }
 
 datasource db {
-  provider = "mysql" // change to "sqlserver" for MSSQL
-  url      = env("DATABASE_URL")
+  provider = "sqlserver"
 }
 
-// ─── Example Models ──────────────────────────────────────
-// Copy and modify these for your project
-
-model User {
-  id        Int      @id @default(autoincrement())
-  username  String   @unique
-  email     String   @unique
-  password  String
-  isActive  Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  profiles Profile[]
-}
-
-model Profile {
-  id        Int    @id @default(autoincrement())
-  fullName  String
-  avatarUrl String?
-  phone     String?
-  userId    Int    @unique
-  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+model TB_R_COUNT_PROCESS {
+  FID               Int       @id(map: "PK_TB_R_COUNT_PROCESS") @default(autoincrement())
+  STATION           String?   @db.VarChar(20)
+  VALUE             Int?
+  PROD_SHIFT        String?   @db.VarChar(10)
+  PROD_DATE         DateTime? @db.Date
+  DATETIME_MODIFIED DateTime? @db.DateTime
 }

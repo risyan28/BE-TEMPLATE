@@ -1,7 +1,15 @@
 # start-server.ps1
 # Smart production server starter - kills port if in use, then starts production mode
 
-$PORT = 4001
+$envFile = Join-Path $PROJECT_ROOT ".env"
+if (Test-Path $envFile) {
+    Get-Content $envFile | ForEach-Object {
+        if ($_ -match "^PORTs*=s*(.*)$") {
+            $script:PORT = $Matches[1].Trim()
+        }
+    }
+}
+if (-not $script:PORT) { $script:PORT = 4010 }
 $MAX_RETRIES = 3
 $RETRY_DELAY = 2
 $ENTRY_POINT = "dist/index.js"  # Sesuaikan jika entry point berbeda

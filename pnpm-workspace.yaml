@@ -1,2 +1,9 @@
 allowBuilds:
+  '@prisma/engines': set this to true or false
+  '@scarf/scarf': true
+  '@sentry/node-cpu-profiler': true
+  esbuild: true
+  prisma: set this to true or false
+  protobufjs: true
   puppeteer: false
+  workerd: true

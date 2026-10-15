@@ -1,7 +1,15 @@
 # stop-server.ps1
 # Gracefully stops the server by killing process on port 4001
 
-$PORT = 4001
+$envFile = Join-Path $PROJECT_ROOT ".env"
+if (Test-Path $envFile) {
+    Get-Content $envFile | ForEach-Object {
+        if ($_ -match "^PORTs*=s*(.*)$") {
+            $script:PORT = $Matches[1].Trim()
+        }
+    }
+}
+if (-not $script:PORT) { $script:PORT = 4010 }
 $PROJECT_ROOT = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 
 function Wait-UntilPortFree {
